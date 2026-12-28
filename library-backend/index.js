@@ -100,13 +100,25 @@ let books = [
 const typeDefs = `#graphql
 type Query {
   bookCount: Int!
+  allBooks: [Book!]!
+
   authorCount: Int!
+}
+
+type Book {
+  title: String!
+  published: Int!
+  author: String!
+  id: ID!
+  genres: [String!]!
 }
 `;
 
 const resolvers = {
   Query: {
     bookCount: () => books.length,
+    allBooks: () => books,
+
     authorCount: () => authors.length,
   },
 };
