@@ -103,6 +103,7 @@ type Query {
   allBooks: [Book!]!
 
   authorCount: Int!
+  allAuthors: [Author!]!
 }
 
 type Book {
@@ -112,6 +113,13 @@ type Book {
   id: ID!
   genres: [String!]!
 }
+
+type Author {
+  name: String!
+  id: ID!
+  born: Int
+  bookCount: Int!
+}
 `;
 
 const resolvers = {
@@ -120,6 +128,16 @@ const resolvers = {
     allBooks: () => books,
 
     authorCount: () => authors.length,
+    allAuthors: () => authors,
+  },
+
+  Author: {
+    // bookCount: (root) => books.find((b) => b.author === root.author).length,
+    bookCount: (root) => {
+      const filter = books.filter((b) => b.author === root.name);
+
+      return filter.length;
+    },
   },
 };
 
