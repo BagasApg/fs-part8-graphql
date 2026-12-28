@@ -1,0 +1,2 @@
+schema: './src/**/*.js'
+documents: './src/**/*.js'
