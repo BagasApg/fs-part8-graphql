@@ -133,11 +133,7 @@ const resolvers = {
 
   Author: {
     // bookCount: (root) => books.find((b) => b.author === root.author).length,
-    bookCount: (root) => {
-      const filter = books.filter((b) => b.author === root.name);
-
-      return filter.length;
-    },
+    bookCount: (root) => books.filter((b) => b.author === root.name)?.length,
   },
 };
 
