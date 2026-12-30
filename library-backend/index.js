@@ -100,7 +100,7 @@ let books = [
 const typeDefs = `#graphql
 type Query {
   bookCount: Int!
-  allBooks(author: String): [Book]!
+  allBooks(author: String, genre: String): [Book]!
 
   authorCount: Int!
   allAuthors: [Author!]!
@@ -126,11 +126,16 @@ const resolvers = {
   Query: {
     bookCount: () => books.length,
     allBooks: (root, args) => {
-      console.log(args)
-      if(!args.author) return books
+      if (!args.author) return books;
 
-      console.log(books)
-      return books.filter(b => b.author === args.author)
+      let returnedBooks = books;
+      if (args.author)
+        returnedBooks = returnedBooks.filter((b) => b.author === args.author);
+      if (args.genre)
+        returnedBooks = returnedBooks.filter((b) =>
+          b.genres.includes(args.genre),
+        );
+      return returnedBooks;
     },
 
     authorCount: () => authors.length,
