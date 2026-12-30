@@ -1,6 +1,8 @@
 const { ApolloServer } = require("@apollo/server");
 const { startStandaloneServer } = require("@apollo/server/standalone");
 
+const { v1: uuid } = require("uuid");
+
 let authors = [
   {
     name: "Robert Martin",
@@ -106,6 +108,15 @@ type Query {
   allAuthors: [Author!]!
 }
 
+type Mutation {
+  addBook(
+    title: String!
+    author: String!
+    published: Int!
+    genres: [String!]!
+  ): Book
+}
+
 type Book {
   title: String!
   published: Int!
@@ -140,6 +151,16 @@ const resolvers = {
 
     authorCount: () => authors.length,
     allAuthors: () => authors,
+  },
+
+  Mutation: {
+    addBook: (root, args) => {
+      const book = { ...args, id: uuid() };
+      books = books.concat(book);
+      if (!authors.some((a) => a.name === args.author))
+        authors = authors.concat({ name: args.author, born: null });
+      return book;
+    },
   },
 
   Author: {
